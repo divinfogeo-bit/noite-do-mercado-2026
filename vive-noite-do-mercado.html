@@ -77,6 +77,11 @@ button{font:inherit;color:inherit}
 .tag{text-transform:uppercase;letter-spacing:.16em;font-size:11px;color:var(--gold);font-weight:700}
 .hero .tag{display:block;margin-top:10px;color:var(--green)}
 .sub{color:var(--muted);font-family:var(--serif);font-style:italic;font-size:17px;margin:.35em 0 0}
+.meteo{display:inline-flex;align-items:center;gap:8px;flex-wrap:nowrap;justify-content:center;text-align:left;line-height:1.3;margin:12px auto 0;padding:7px 14px;border:1px solid var(--line);border-radius:14px;background:#fff9ed;font-size:13px;color:var(--dark);text-decoration:none;max-width:100%}
+.meteo[hidden]{display:none}
+.meteo .mi{font-size:18px;line-height:1}
+.meteo b{color:var(--brown)}
+.meteo small{color:var(--muted);font-size:11px}
 .demo-flag{display:inline-block;margin-top:10px;font-size:11px;padding:4px 10px;border-radius:999px;border:1px dashed var(--gold);color:var(--muted);background:#ffffff66}
 
 /* ---------- Grelha de entrada ---------- */
@@ -263,6 +268,7 @@ footer .nat{letter-spacing:.16em;color:var(--brown);font-weight:700;margin-botto
       <h1 id="t-home">Vive a Noite do <span>Mercado</span></h1>
       <span class="tag">Descobre · Joga · Participa · Partilha</span>
       <p class="sub">Uma noite de tradições, memórias e emoções.</p>
+      <a class="meteo" id="meteo" href="https://www.ipma.pt/pt/otempo/prev.localidade.hora/#Madeira&amp;Funchal" target="_blank" rel="noopener" hidden aria-label="Previsão do IPMA para a noite de 23 de dezembro"></a>
       <span class="demo-flag" id="demoFlag" hidden>Modo demonstração · nada é enviado</span>
     </header>
 
@@ -1151,6 +1157,34 @@ const Letras = {
 if (window.self !== window.top || params.get("embed") === "1") document.body.classList.add("embed");
 { const lj = $("#linkJanela"); if (window.self === window.top && CONFIG.janelaUrl){ lj.hidden = false; lj.querySelector("a").href = CONFIG.janelaUrl; } }
 Bingo.render(); Sabias.render(); Sabias.auto(); Baro.render(); Letras.render();
+/* Previsão do IPMA para o dia 23 (Funchal). Aparece de 21 dez até às 06h00 de 24 dez;
+   se o IPMA não responder, a linha simplesmente não aparece. */
+const Meteo = {
+  dia:"2026-12-23", de:Date.parse("2026-12-21T00:00:00Z"), ate:Date.parse("2026-12-24T06:00:00Z"),
+  url:"https://api.ipma.pt/open-data/forecast/meteorology/cities/daily/2310300.json", chave:"nm26:ipma",
+  desc:{1:"Céu limpo",2:"Céu pouco nublado",3:"Céu parcialmente nublado",4:"Céu muito nublado",5:"Nuvens altas",6:"Aguaceiros",7:"Aguaceiros fracos",8:"Aguaceiros fortes",9:"Chuva",10:"Chuva fraca",11:"Chuva forte",12:"Períodos de chuva",13:"Períodos de chuva fraca",14:"Períodos de chuva forte",15:"Chuvisco",16:"Neblina",17:"Nevoeiro",19:"Trovoada",20:"Aguaceiros e trovoada",23:"Chuva e trovoada",24:"Nebulosidade convectiva",25:"Períodos de muito nublado",26:"Nevoeiro",27:"Céu nublado"},
+  icone(n){ n = Number(n); if (n===1) return "☀️"; if ([2,3,5,25].includes(n)) return "🌤️"; if ([4,24,27].includes(n)) return "☁️"; if ([19,20,23].includes(n)) return "⛈️"; if ([16,17,26].includes(n)) return "🌫️"; if (n>=6 && n<=15) return "🌧️"; return "🌡️"; },
+  mostrar(d){
+    const r = (d && Array.isArray(d.data)) ? d.data.find(x => x.forecastDate === this.dia) : null;
+    if (!r || !this.desc[r.idWeatherType]) return false;
+    const t = v => { const n = Number(v); return Number.isFinite(n) && n > -90 ? Math.round(n) + "°" : "–"; };
+    const p = Number(r.precipitaProb), chuva = Number.isFinite(p) && p > 0 ? ` · chuva ${Math.round(p)}%` : "";
+    const a = $("#meteo");
+    a.innerHTML = `<span class="mi" aria-hidden="true">${this.icone(r.idWeatherType)}</span><span>Previsão para 23 dez: <b>${esc(this.desc[r.idWeatherType])}</b> · ${t(r.tMin)}/${t(r.tMax)}${chuva} <small>· IPMA</small></span>`;
+    a.hidden = false; return true;
+  },
+  async carregar(){
+    const agora = Date.now(); if (agora < this.de || agora >= this.ate) return;
+    try{ const c = JSON.parse(localStorage.getItem(this.chave) || "null"); if (c) this.mostrar(c); }catch(e){}
+    try{
+      const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 8000);
+      const r = await fetch(this.url, { signal:ctl.signal, credentials:"omit" }); clearTimeout(to);
+      if (!r.ok) return; const d = await r.json();
+      if (this.mostrar(d)) try{ localStorage.setItem(this.chave, JSON.stringify(d)); }catch(e){}
+    }catch(e){}
+  }
+};
+Meteo.carregar(); setInterval(() => Meteo.carregar(), 30*60000);
 Direto.tick(); setInterval(() => Direto.tick(), 1000);
 if (location.hash) go(location.hash.slice(1), false);
 // Certificado aberto num separador novo (a partir da moldura do Experience): gera-o logo.
