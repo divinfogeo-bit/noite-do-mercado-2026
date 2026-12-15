@@ -164,6 +164,13 @@ body{background:transparent;overflow-x:hidden}.preview-bg{position:fixed;inset:0
 @media (min-width:1000px) and (min-height:540px) and (max-height:820px){.info{display:none!important}}
 @media (min-width:1000px) and (min-height:540px) and (max-height:640px){.vive-head p{display:none}.music p{display:none}}
 </style>
+<style>
+/* Dentro do Experience: o botão «Avançar» da janela do Experience fica por cima do fundo da página.
+   Reserva-se esse espaço no fim, para que, ao chegar ao fim do scroll, o botão apareça numa zona livre. */
+.embed .widget{padding-bottom:78px!important}
+@media (min-width:1000px) and (min-height:540px){.embed .widget{padding-bottom:64px!important}}
+@media (min-width:1000px) and (min-height:540px) and (max-height:700px){.welcome{display:none!important}.vive-head p{display:none}}
+</style>
 </head>
 <body>
 <div class="preview-bg" id="preview-bg" inert><div><strong>Funchal · Noite do Mercado</strong><p>Pré-visualização da página inicial</p><button class="enter" id="reopen" type="button">Abrir janela de boas-vindas</button></div></div>
