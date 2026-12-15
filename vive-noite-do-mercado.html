@@ -25,7 +25,7 @@
  Parâmetros úteis para testes (no URL):
    ?estado=antes | direto | depois   → força o estado da secção Em direto
    ?demo=1                           → força o modo demonstração
-   #quiz #bingo #sabias #opiniao #memorias #letras #direto → abre a secção
+   #quiz #bingo #sabias #opiniao #memorias #letras #seguranca #direto → abre a secção
 
  Identidade: as cores estão nas variáveis CSS abaixo (:root). Substituir pelos
  códigos exatos da identidade "Natal no Funchal 2026".
@@ -104,6 +104,23 @@ button{font:inherit;color:inherit}
 .back:hover{border-color:var(--brown)}
 .bar h2{font-family:var(--serif);font-weight:normal;color:var(--brown);font-size:clamp(22px,4vw,32px);line-height:1.15;margin:0}
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--raio);padding:16px}
+/* Em segurança */
+.seg{display:grid;gap:12px;align-items:start}
+.seg>.card,.seg>.card+.card{margin:0}
+.seg-sos{display:flex;align-items:center;gap:14px;background:linear-gradient(135deg,var(--red,#862f25),#6e241c);color:#fff4df;border-radius:var(--raio);padding:14px 16px;text-decoration:none;box-shadow:0 6px 18px #862f2533}
+.seg-sos .num{font:700 40px/1 var(--serif);letter-spacing:.02em}
+.seg-sos b{display:block;font-size:15px}.seg-sos span{font-size:12px;opacity:.9}
+.seg h3{font-family:var(--serif);font-weight:normal;color:var(--brown);font-size:19px;margin:0 0 8px;display:flex;align-items:center;gap:8px}
+.seg ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.seg li{display:grid;grid-template-columns:26px 1fr;gap:6px;font-size:14px;line-height:1.4}
+.seg li i{font-style:normal;font-size:18px;line-height:1.2}
+.seg li strong{color:var(--brown)}
+.seg .panico{border-color:var(--gold);background:#fff6e6}
+.seg .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px;text-align:center}
+.seg .nums div{background:#f4dfbb80;border-radius:10px;padding:8px 4px}
+.seg .nums b{display:block;font:normal 24px/1.1 var(--serif);color:var(--brown)}.seg .nums span{font-size:11px;color:var(--muted)}
+.seg .fonte{font-size:11px;color:var(--muted);text-align:center;margin:2px 0 0}
+@media(min-width:760px){.seg{grid-template-columns:1fr 1fr}.seg-sos,.seg .full{grid-column:1/-1}}
 .card + .card{margin-top:12px}
 .card h3{color:var(--brown);font-weight:normal}
 .muted{color:var(--muted);font-size:14px}
@@ -260,6 +277,7 @@ footer .nat{letter-spacing:.16em;color:var(--brown);font-weight:700;margin-botto
       <button class="tile" data-go="opiniao"><span class="ico" aria-hidden="true">💬</span><div><b>A tua opinião conta</b><span>Avalia e vota</span></div></button>
       <button class="tile" data-go="memorias"><span class="ico" aria-hidden="true">📍</span><div><b>Memórias da Noite</b><span>Partilha o teu momento</span></div></button>
       <button class="tile wide" data-go="letras"><span class="ico" aria-hidden="true">🎶</span><div><b>Canta connosco</b><span>Os 26 cantares da Confraria dos Cantares</span></div></button>
+      <button class="tile wide" data-go="seguranca"><span class="ico" aria-hidden="true">🛟</span><div><b>Em segurança</b><span>Recomendações, socorro e o que fazer em caso de emergência</span></div></button>
     </nav>
   </section>
 
@@ -308,6 +326,56 @@ footer .nat{letter-spacing:.16em;color:var(--brown);font-weight:700;margin-botto
     <div class="row" style="justify-content:center">
       <button class="btn ghost" id="prevS" aria-label="Anterior">‹</button>
       <button class="btn ghost" id="nextS" aria-label="Seguinte">›</button>
+    </div>
+  </section>
+
+  <!-- ===================== EM SEGURANÇA ===================== -->
+  <section class="view" id="v-seguranca" aria-labelledby="t-seguranca">
+    <div class="bar"><button class="back" data-go="home">← Voltar</button><h2 id="t-seguranca">Em segurança</h2></div>
+    <div class="seg">
+      <a class="seg-sos" href="tel:112"><span class="num">112</span><div><b>Emergência</b><span>Em caso de emergência, ligue 112 ou dirija-se a um elemento das forças de segurança ou de socorro.</span></div></a>
+
+      <div class="card">
+        <h3><span aria-hidden="true">👨‍👩‍👧</span> Antes e durante a festa</h3>
+        <ul>
+          <li><i aria-hidden="true">🤝</i><span><strong>Preste especial atenção às crianças</strong>, levando-as pela mão, bem como aos idosos e a pessoas com dificuldades (por exemplo motora, visual e/ou auditiva).</span></li>
+          <li><i aria-hidden="true">📍</i><span><strong>Combine um ponto de encontro no exterior do recinto</strong>, para se reunir com quem o acompanha caso se percam. Ensine-o também às crianças que estejam à sua responsabilidade.</span></li>
+          <li><i aria-hidden="true">🚪</i><span><strong>Identifique e memorize a localização das saídas.</strong> Conhecer previamente os percursos de evacuação ajuda a reduzir a ansiedade e facilita a orientação numa emergência.</span></li>
+          <li><i aria-hidden="true">⚠️</i><span><strong>Não assista aos espetáculos em lugares perigosos</strong>, como muros ou sentado em vedações.</span></li>
+          <li><i aria-hidden="true">👮</i><span><strong>Respeite as informações e indicações</strong> das forças de socorro e segurança.</span></li>
+        </ul>
+        <p class="small" style="margin:10px 0 0">Partilhe esta informação, de forma simples e clara, com as crianças e outras pessoas dependentes que o acompanhem.</p>
+      </div>
+
+      <div class="card panico">
+        <h3><span aria-hidden="true">🫁</span> Em caso de pânico numa multidão</h3>
+        <ul>
+          <li><i aria-hidden="true">🚶</i><span><strong>Respire fundo</strong>, recorde-se da localização das saídas e abandone o local de forma calma e ordeira. <strong>Não corra</strong>: muitos acidentes graves acontecem porque as pessoas se empurram e se atropelam.</span></li>
+          <li><i aria-hidden="true">🚫</i><span><strong>Não bloqueie as saídas.</strong> Não fique parado junto a portas, escadas ou corredores.</span></li>
+          <li><i aria-hidden="true">🤫</i><span><strong>Não grite</strong> nem fomente a violência.</span></li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3><span aria-hidden="true">⛑️</span> Socorro perto de si</h3>
+        <ul>
+          <li><i aria-hidden="true">🚑</i><span><strong>6 equipas apeadas no exterior</strong> e <strong>3 no interior</strong> do Mercado dos Lavradores.</span></li>
+          <li><i aria-hidden="true">🚲</i><span>Uma equipa de <strong>bicicletas</strong> percorre a área do evento, em especial a Avenida do Mar, com o apoio de um veículo motorizado.</span></li>
+          <li><i aria-hidden="true">🛡️</i><span>Um <strong>Posto de Coordenação do Evento</strong> reúne as forças de segurança do Funchal e o Comando Regional da PSP.</span></li>
+        </ul>
+        <div class="nums"><div><b>134</b><span>operacionais</span></div><div><b>18</b><span>meios</span></div><div><b>9</b><span>equipas apeadas</span></div></div>
+      </div>
+
+      <div class="card">
+        <h3><span aria-hidden="true">🚌</span> Chegar e partir</h3>
+        <ul>
+          <li><i aria-hidden="true">🚌</i><span><strong>Use o transporte público coletivo</strong> e evite constrangimentos.</span></li>
+          <li><i aria-hidden="true">🅿️</i><span>Se vier de automóvel, <strong>não estacione no passeio, na faixa de rodagem nem nas paragens</strong>, para não dificultar a passagem de peões, viaturas de emergência e autocarros.</span></li>
+        </ul>
+        <p style="margin:12px 0 0"><a class="btn ghost" href="./Noite_do_Mercado_2026_Condicionamentos.html" target="_blank" rel="noopener" style="text-decoration:none">Ruas cortadas, parques e transportes →</a></p>
+      </div>
+
+      <p class="fonte full">Plano de Segurança da Noite do Mercado 2026 · Município do Funchal</p>
     </div>
   </section>
 
@@ -414,7 +482,7 @@ const CONFIG = {
     // Hora de Lisboa/Madeira (UTC+00:00 em dezembro).
     // Transmissão Na Minha Terra TV a partir das 20h00 (página do evento); Cantares às 23h00.
     inicio: "2026-12-23T20:00:00Z",
-    fim:    "2026-12-24T01:00:00Z",
+    fim:    "2026-12-24T00:00:00Z",
     // Página oficial da transmissão (abre sempre num separador novo).
     paginaUrl: "https://www.naminhaterra.com/live.php?evento=5994",
     // Tentativa de incorporar a transmissão na própria página do módulo.
@@ -671,7 +739,7 @@ Registo.ev("sessao", document.referrer ? "embed" : "direto");
 /* =============================================================================
    NAVEGAÇÃO
    ============================================================================= */
-const views = ["home","direto","jogos","quiz","bingo","sabias","opiniao","memorias","letras"];
+const views = ["home","direto","jogos","quiz","bingo","sabias","opiniao","memorias","letras","seguranca"];
 function go(v, push=true){
   if (!views.includes(v)) v = "home";
   $$(".view").forEach(el => el.classList.toggle("active", el.id === "v-"+v));
