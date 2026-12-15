@@ -152,6 +152,8 @@ textarea:focus,input[type=text]:focus{border-color:var(--brown);outline:none;box
 .opt.right{border:2px solid var(--green);background:#f2ecd3;color:var(--green);font-weight:600}
 .opt.wrong{border:2px solid var(--red);background:#f8dfbf;color:var(--red)}
 .opt[disabled]{cursor:default}
+.cert-preview{margin-top:16px;text-align:center}
+.cert-preview img{width:100%;max-width:640px;border-radius:10px;border:1px solid var(--line);box-shadow:0 6px 18px #63450926;-webkit-touch-callout:default}
 .expl{margin-top:12px;padding:11px 14px;border-left:3px solid var(--gold);background:#eed7ad66;border-radius:0 10px 10px 0;font-size:14px}
 .score{font:600 72px/1 var(--serif);color:var(--brown);margin:8px 0}
 
@@ -507,9 +509,9 @@ const QUIZ = [
   { q:"O que são as «searinhas»?", o:["Pequenos sinos de barro","Vasos com trigo ou outros cereais germinados","Fitas de papel colorido","Velas de cera"], a:1,
     e:"São pequenos vasos onde se semeiam cereais, por volta do início de dezembro, para que estejam verdes a enfeitar a lapinha." },
   { q:"Qual é a carne usada na tradicional carne de vinha-d'alhos?", o:["Vaca","Porco","Cabrito","Peru"], a:1,
-    e:"É carne de porco, marinada durante dias em vinho e/ou vinagre, alho, louro e outros temperos. Nas noites de festa, é servida em sandes." },
-  { q:"Qual destes ingredientes NÃO faz parte da marinada da vinha-d'alhos?", o:["Alho","Louro","Vinagre ou vinho","Leite"], a:3,
-    e:"A marinada leva alho, louro e vinho ou vinagre — daí o nome «vinha-d'alhos»." },
+    e:"É carne de porco, marinada durante dias em vinho e/ou vinagre, alho, folhas de louro e outros temperos. Nas noites de festa, é servida em sandes." },
+  { q:"Qual destes ingredientes NÃO faz parte da marinada da vinha-d'alhos?", o:["Alho","Folhas de louro","Vinagre ou vinho","Leite"], a:3,
+    e:"A marinada leva alho, folhas de louro e vinho ou vinagre — daí o nome «vinha-d'alhos»." },
   { q:"Que «mel» é usado no bolo de mel da Madeira?", o:["Mel de abelha","Mel de cana","Xarope de ácer","Açúcar mascavado"], a:1,
     e:"O bolo de mel leva mel de cana, produzido a partir da cana-de-açúcar, que marcou a história da Madeira." },
   { q:"Segundo a tradição, como se deve partir o bolo de mel?", o:["Com faca","À mão","Com tesoura","Não se parte, come-se inteiro"], a:1,
@@ -560,7 +562,7 @@ const SABIAS = [
   { k:"Lapinha", art:"🕯️", h:"O que torna a lapinha diferente dos outros presépios?",
     p:"Mais do que um presépio, a lapinha é uma pequena paisagem: montada em escadinha ou em rochinha, enfeitada com fruta, flores, verduras e searinhas — vasos com cereais semeados no início de dezembro para estarem verdes na Festa." },
   { k:"Gastronomia", art:"🍲", h:"Os sabores salgados da Festa",
-    p:"A carne de vinha-d'alhos — porco marinado em vinho ou vinagre, alho e louro — é a rainha da mesa madeirense. Na Noite do Mercado, a sandes de vinha-d'alhos é quase obrigatória." },
+    p:"A carne de vinha-d'alhos — porco marinado em vinho ou vinagre, alho e folhas de louro — é a rainha da mesa madeirense. Na Noite do Mercado, a sandes de vinha-d'alhos é quase obrigatória." },
   { k:"Doçaria", art:"🍯", h:"Os doces que contam a nossa história",
     p:"O bolo de mel e as broas de mel levam mel de cana, herança da cultura da cana-de-açúcar. Diz a tradição que o bolo de mel se parte à mão, nunca com faca, e que dura até ao dia de Santo Amaro." },
   { k:"Calendário", art:"📅", h:"Uma Festa que dura um mês",
@@ -797,7 +799,38 @@ const Quiz = {
       x.fillText("© Município do Funchal · Certificado simbólico, sem valor oficial", W/2, 885);
     };
     desenha();
-    const a = document.createElement("a"); a.download = "certificado-noite-do-mercado.png"; a.href = c.toDataURL("image/png"); a.click();
+    const nomeFich = "certificado-noite-do-mercado.png";
+    const dataUrl = c.toDataURL("image/png");
+    // Pré-visualização sempre visível: dentro do Experience, no iPhone ou em browsers internos
+    // (WhatsApp, Instagram…) o download direto pode ser bloqueado; a imagem pode ser guardada à mão.
+    let box = $("#certPreview");
+    if (!box){ box = document.createElement("div"); box.id = "certPreview"; box.className = "cert-preview"; $("#quizCard").appendChild(box); }
+    const emMoldura = window.self !== window.top;
+    box.innerHTML = `<img src="${dataUrl}" alt="Certificado de Guardião das Tradições">
+      <div class="row" style="justify-content:center;margin-top:10px">
+        <a class="btn" id="certDl" href="${dataUrl}" download="${nomeFich}" style="text-decoration:none">⬇ Guardar imagem</a>
+        <button class="btn ghost" id="certShare" hidden>📤 Partilhar</button>
+      </div>
+      ${emMoldura ? `<p style="margin:10px 0 0"><a class="btn ghost" target="_blank" rel="noopener" style="text-decoration:none" href="${esc(location.pathname + "?cert=" + pts + (nome ? "&nome=" + encodeURIComponent(nome) : "") + "#quiz")}">↗ Abrir o certificado num separador novo</a></p>` : ""}
+      <p class="small" style="margin:8px 0 0">Se o download não começar, toque sem largar na imagem (telemóvel) ou clique com o botão direito (computador) e escolha «Guardar imagem».</p>`;
+    box.scrollIntoView({ behavior:"smooth", block:"nearest" });
+    c.toBlob(blob => {
+      if (!blob) return;
+      // 1) download automático (funciona fora do Experience na maioria dos browsers)
+      try{
+        const url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = nomeFich; a.rel = "noopener"; a.style.display = "none";
+        document.body.appendChild(a); a.click(); setTimeout(() => { a.remove(); URL.revokeObjectURL(url); }, 4000);
+      }catch(e){}
+      // 2) partilha nativa (telemóvel): guardar nas Fotografias ou enviar
+      try{
+        const file = new File([blob], nomeFich, { type:"image/png" });
+        if (navigator.canShare && navigator.canShare({ files:[file] })){
+          const b = $("#certShare"); b.hidden = false;
+          b.onclick = () => navigator.share({ files:[file], title:"Certificado · Noite do Mercado" }).catch(() => {});
+        }
+      }catch(e){}
+    }, "image/png");
     Registo.ev("quiz","certificado");
   }
 };
@@ -1052,6 +1085,13 @@ if (window.self !== window.top || params.get("embed") === "1") document.body.cla
 Bingo.render(); Sabias.render(); Sabias.auto(); Baro.render(); Letras.render();
 Direto.tick(); setInterval(() => Direto.tick(), 1000);
 if (location.hash) go(location.hash.slice(1), false);
+// Certificado aberto num separador novo (a partir da moldura do Experience): gera-o logo.
+{ const pc = parseInt(params.get("cert"), 10);
+  if (pc >= 0 && pc <= 100 && pc % 10 === 0){
+    go("quiz", false); Quiz.certas = pc / 10; Quiz.fim();
+    const nm = (params.get("nome") || "").slice(0, 40); $("#certNome").value = nm;
+    Quiz.certificado(pc, nm);
+  } }
 </script>
 </body>
 </html>
