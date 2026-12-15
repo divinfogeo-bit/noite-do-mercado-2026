@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Circulação e estacionamento · Noite do Mercado 2026</title>
+<meta name="description" content="Condicionamentos de trânsito, transportes públicos, táxis e estacionamento na Noite do Mercado 2026, no Funchal (Edital n.º 998/2026).">
+<!--
+  Informação de apoio ao mapa de condicionamentos da Noite do Mercado 2026.
+  Fontes: Edital n.º 998/2026 (14/12/2026) — Alterações temporárias à circulação rodoviária;
+          Horários de funcionamento e tarifas aplicadas na Noite do Mercado 2026 (parques).
+  Para testar o estado num momento específico: ?agora=2026-12-23T21:00
+  Município do Funchal · DIG 2026
+-->
+<style>
+:root{
+  --paper:#fbebd4;--brown:#634509;--brown-2:#4b3407;--dark:#493409;--gold:#ab833d;--gold-light:#e3c27f;
+  --green:#4b581f;--red:#862f25;--line:#c8ae7b;--line-2:#ddc69b;--muted:#70572f;--card:#fff9ed8c;
+  --f0:#7a6a55;--f1:#862f25;--f2:#c0802a;--f3:#634509;
+  --serif:Georgia,"Times New Roman",serif;--sans:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:15px/1.5 var(--sans);color:var(--dark);background:linear-gradient(135deg,#fff9ed,#f7e5c9 80%,#f0d7b4) fixed}
+a{color:var(--brown);text-underline-offset:2px}
+:focus-visible{outline:3px solid #786027;outline-offset:3px;border-radius:6px}
+.wrap{max-width:980px;margin:0 auto;padding:clamp(12px,3vw,28px)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* Cabeçalho */
+header{text-align:center;padding:4px 0 14px}
+.eyebrow{font-size:11px;font-weight:700;letter-spacing:.23em;text-transform:uppercase;color:var(--brown);margin:0 0 4px}
+h1{font:normal clamp(26px,5vw,42px)/1.08 var(--serif);color:var(--brown);margin:0;letter-spacing:-.02em}
+.sub{margin:6px 0 0;color:var(--muted);font-size:14px}
+.sub strong{color:var(--brown)}
+
+/* Estado agora */
+.agora{margin:14px 0 4px;border-radius:14px;padding:14px 16px;background:linear-gradient(135deg,var(--brown),var(--brown-2));color:#fff4df;box-shadow:0 6px 18px #63450930}
+.agora .k{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-light);font-weight:700}
+.agora h2{font:normal clamp(19px,3.4vw,24px)/1.2 var(--serif);margin:4px 0 6px;color:#fff4df}
+.agora p{margin:0;font-size:14px;color:#f0dcb4}
+.agora ul{margin:8px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.agora li{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#ffffff1f;border:1px solid #e3c27f66}
+.agora li.on{background:var(--red);border-color:#ffb9a8}
+
+/* Linha temporal */
+.timeline{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:12px 0 0}
+@media(max-width:640px){.timeline{grid-template-columns:1fr 1fr}}
+.tl{border:1px solid var(--line);border-radius:10px;padding:8px 9px;background:var(--card);border-top:4px solid var(--c);min-width:0}
+.tl b{display:block;font-size:12px;color:var(--brown)}
+.tl span{display:block;font-size:11px;color:var(--muted);line-height:1.3}
+.tl.on{background:#fffaf0;box-shadow:0 0 0 2px var(--c)}
+.tl.past{opacity:.55}
+
+/* Navegação */
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;overflow-x:auto;padding:10px 2px;margin:14px -2px 6px;background:linear-gradient(#f9ecd8,#f9ecd8f0 80%,#f9ecd800);scrollbar-width:none}
+nav.tabs::-webkit-scrollbar{display:none}
+nav.tabs a{flex:0 0 auto;text-decoration:none;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid var(--line);background:#fffaf0;color:var(--brown);white-space:nowrap}
+nav.tabs a:hover,nav.tabs a.act{background:var(--brown);color:#fff4df;border-color:var(--brown)}
+
+.search{display:flex;gap:8px;align-items:center;margin:4px 0 8px}
+.search input{flex:1;min-width:0;border:1px solid var(--line);background:#fffaf0;border-radius:10px;padding:11px 12px;font:inherit;color:var(--dark)}
+.search input:focus{outline:none;border-color:var(--brown);box-shadow:0 0 0 3px #ab833d33}
+.search small{color:var(--muted);font-size:12px;white-space:nowrap}
+mark{background:#f3d48f;color:inherit;border-radius:3px;padding:0 1px}
+
+/* Secções */
+section.sec{scroll-margin-top:62px;margin:18px 0 0}
+section.sec>h2{display:flex;align-items:center;gap:9px;font:normal clamp(21px,3.6vw,27px)/1.2 var(--serif);color:var(--brown);margin:0 0 10px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+section.sec>h2 .ic{font-size:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin:0 0 10px}
+.card.phase{border-left:6px solid var(--c)}
+.card h3{margin:0 0 2px;font-size:16px;color:var(--brown)}
+.when{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 8px;font-size:13px;color:var(--muted)}
+.when time{font-weight:700;color:var(--dark)}
+.badge{font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:#e8dcc4;color:var(--muted)}
+.badge.on{background:var(--red);color:#fff}
+.badge.past{background:#d9e0c4;color:var(--green)}
+ul.items{margin:0;padding:0 0 0 2px;list-style:none}
+ul.items li{position:relative;padding:5px 0 5px 20px;border-bottom:1px dashed #e4d3b0}
+ul.items li:last-child{border-bottom:0}
+ul.items li::before{content:"";position:absolute;left:3px;top:12px;width:8px;height:8px;border-radius:50%;background:var(--c,var(--brown))}
+ul.items li.ok::before{background:var(--green)}
+.exc{display:block;font-size:13px;color:var(--green);margin-top:1px}
+.note{font-size:13px;color:var(--muted);margin:8px 0 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 0}
+.chip{font-size:12px;padding:4px 10px;border-radius:999px;background:#fffaf0;border:1px solid var(--line-2)}
+.hide{display:none!important}
+
+/* Parques */
+.parks{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:10px}
+.park{background:#fffaf0;border:1px solid var(--line-2);border-radius:12px;padding:12px 13px;display:flex;flex-direction:column;gap:4px}
+.park h3{margin:0;font-size:15px;color:var(--brown)}
+.park .loc{font-size:12px;color:var(--muted)}
+.park dl{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;margin:6px 0 0;font-size:13px}
+.park dt{color:var(--muted)}
+.park dd{margin:0;font-weight:600}
+.tag{align-self:flex-start;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:999px}
+.tag.open{background:#e3e8cf;color:var(--green)}
+.tag.night{background:#f3e1b9;color:var(--brown)}
+.tag.warn{background:#f6d6cc;color:var(--red)}
+.filter{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+.filter button{font:inherit;font-size:13px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fffaf0;color:var(--brown);cursor:pointer}
+.filter button[aria-pressed="true"]{background:var(--brown);color:#fff4df;border-color:var(--brown)}
+
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.links a{display:block;text-decoration:none;background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:11px 13px}
+.links a b{display:block;color:var(--brown)}
+.links a span{font-size:12px;color:var(--muted)}
+footer{text-align:center;margin:26px 0 8px;padding-top:14px;border-top:1px solid var(--line);font-size:11px;color:var(--muted)}
+footer .nat{letter-spacing:.16em;color:var(--brown);font-weight:700;margin-bottom:5px}
+.top{position:fixed;right:14px;bottom:14px;width:42px;height:42px;border-radius:50%;border:0;background:var(--brown);color:#fff4df;font-size:18px;box-shadow:0 4px 12px #0003;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+.top.show{opacity:1;pointer-events:auto}
+@media print{nav.tabs,.search,.top,.filter{display:none!important}body{background:#fff}.card,.park{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Noite do Mercado · Natal no Funchal 2026</p>
+  <h1>Circulação e estacionamento</h1>
+  <p class="sub">Condicionamentos de trânsito, transportes públicos, táxis e parques · <strong>21 a 24 de dezembro</strong></p>
+</header>
+
+<div class="agora" id="agora" aria-live="polite">
+  <div class="k" id="agoraK">Neste momento</div>
+  <h2 id="agoraT">—</h2>
+  <p id="agoraP"></p>
+  <ul id="agoraL"></ul>
+</div>
+
+<div class="timeline" id="timeline" aria-label="Fases dos condicionamentos"></div>
+
+<nav class="tabs" aria-label="Secções">
+  <a href="#ruas">🚧 Ruas cortadas</a>
+  <a href="#transportes">🚌 Transportes públicos</a>
+  <a href="#taxis">🚕 Táxis</a>
+  <a href="#parques">🅿️ Estacionamento</a>
+  <a href="#alternativas">↪️ Alternativas</a>
+  <a href="#turisticos">🚐 Turísticos</a>
+  <a href="#info">ℹ️ Informações</a>
+</nav>
+
+<div class="search" role="search">
+  <label for="q" class="sr">Procurar rua ou local</label>
+  <input id="q" type="search" placeholder="Procure a sua rua ou parque (ex.: Arriaga, Oudinot)…" autocomplete="off">
+  <small id="qn" aria-live="polite"></small>
+</div>
+
+<!-- ============ RUAS ============ -->
+<section class="sec" id="ruas" aria-labelledby="h-ruas">
+  <h2 id="h-ruas"><span class="ic" aria-hidden="true">🚧</span>Ruas com trânsito interrompido</h2>
+
+  <article class="card phase" style="--c:var(--f0)" data-from="2026-12-21T22:00" data-to="2026-12-24T16:00">
+    <h3>Rua Latino Coelho</h3>
+    <div class="when"><span class="badge">—</span><span>De <time>21 dez (segunda), 22h00</time> a <time>24 dez (quinta), 16h00</time></span></div>
+    <ul class="items" style="--c:var(--f0)">
+      <li>Circulação interrompida e estacionamento proibido na <b>Rua Latino Coelho</b>, incluindo a praça de táxis.</li>
+    </ul>
+  </article>
+
+  <article class="card phase" style="--c:var(--f0)" data-from="2026-12-22T15:00" data-to="2026-12-24T12:00">
+    <h3>Rua da Boa Viagem</h3>
+    <div class="when"><span class="badge">—</span><span>De <time>22 dez (terça), 15h00</time> a <time>24 dez, 12h00</time></span></div>
+    <ul class="items" style="--c:var(--f0)">
+      <li>Circulação interrompida e estacionamento proibido na <b>Rua da Boa Viagem</b>.</li>
+    </ul>
+  </article>
+
+  <article class="card phase" style="--c:var(--f1)" data-from="2026-12-23T15:00" data-to="2026-12-24T07:00">
+    <h3>Fase 1 · Noite do Mercado</h3>
+    <div class="when"><span class="badge">—</span><span>De <time>23 dez (quarta), 15h00</time> a <time>24 dez, 07h00</time></span></div>
+    <ul class="items" style="--c:var(--f1)">
+      <li>Circulação interrompida e estacionamento proibido em: <b>Rua dos Tanoeiros</b>; <b>Rua da Casa da Luz</b>; <b>Rua D. Carlos I</b>, a oeste da Rua Artur Sousa "Pinga"; <b>Rua Dr. Fernão de Ornelas</b>; <b>Rua do Ribeirinho de Baixo</b>; <b>Ponte do Mercado</b>; <b>Rua do Ornelas</b> e <b>Rua do Hospital Velho</b>.</li>
+      <li>Circulação interrompida na <b>Rua do Visconde de Anadia</b>, a sul da Ponte do Carmo.
+        <span class="exc">Exceto acesso ao parque privado do C. C. Anadia e transportes públicos (inversão de marcha junto ao C. C. Anadia, em direção à Rua Brigadeiro Oudinot).</span></li>
+      <li class="ok"><b>Travessa da Infância</b>: circula nos dois sentidos, exclusivamente para acesso e saída do Parque Espaço Insular.</li>
+      <li class="ok"><b>Rua Miguel Carvalho</b>: das 15h00 às 17h00, circula nos dois sentidos para acesso e saída do Parque Casa Santo António.</li>
+    </ul>
+  </article>
+
+  <article class="card phase" style="--c:var(--f2)" data-from="2026-12-23T17:00" data-to="2026-12-24T07:00">
+    <h3>Fase 2</h3>
+    <div class="when"><span class="badge">—</span><span>De <time>23 dez, 17h00</time> a <time>24 dez, 07h00</time></span></div>
+    <ul class="items" style="--c:var(--f2)">
+      <li><b>Rua dos Profetas</b>.</li>
+      <li><b>Rua Brigadeiro Oudinot</b>. <span class="exc">Exceto transportes públicos e veículos com destino aos parques de estacionamento.</span></li>
+      <li><b>Rua da Infância</b>. <span class="exc">Exceto veículos com destino ao parque de estacionamento.</span></li>
+      <li><b>Avenida Arriaga</b>, no segmento a este da Avenida Zarco, e <b>Rua do Aljube</b>. <span class="exc">Exceto acesso à Clínica da Sé.</span></li>
+      <li><b>Avenida do Mar e das Comunidades Madeirenses</b>, segmento a este da Praça da Autonomia.</li>
+      <li><b>Rua D. Carlos I</b>, entre a Travessa João Caetano e a Rua da Casa da Luz.</li>
+      <li><b>Rua Artur de Sousa "Pinga"</b>; <b>Rua José da Silva "Saca"</b>; <b>Rua Miguel Carvalho</b>; <b>Rua Conselheiro Aires de Ornelas</b>.</li>
+      <li><b>Largo Jaime Moniz</b>; <b>Rua Jaime Moniz</b>; <b>Rua do Arcipreste</b>; <b>Largo das Torneiras</b>; <b>Rua dos Barreiros</b>; <b>Travessa João Caetano</b>.</li>
+      <li><b>Rua Bela de São Tiago</b>, entre o Largo das Torneiras e a Rua das Rosas. <span class="exc">Exceto acesso a moradores, Parque Almirante Reis e Hotel PortoBay Santa Maria.</span></li>
+    </ul>
+    <p class="note">Em todas estas ruas: circulação interrompida e estacionamento proibido.</p>
+    <p class="note"><b>Acesso ao Parque Espaço Insular e ao Parque do C. C. Oudinot:</b> pela Rua do Visconde de Anadia, virando para a Rua Brigadeiro Oudinot junto ao C. C. Anadia e seguindo em sentido contrário ao habitual até ao Parque do C. C. Oudinot, ou continuando pela Rua da Infância e Travessa da Infância até ao Parque Espaço Insular, sob coordenação da PSP.</p>
+  </article>
+
+  <article class="card phase" style="--c:var(--f3)" data-from="2026-12-23T20:30" data-to="2026-12-24T07:00">
+    <h3>Fase 3</h3>
+    <div class="when"><span class="badge">—</span><span>De <time>23 dez, 20h30</time> a <time>24 dez, 07h00</time></span></div>
+    <ul class="items" style="--c:var(--f3)">
+      <li>Circulação interrompida e estacionamento proibido na <b>Avenida do Mar e das Comunidades Madeirenses</b>, na <b>Praça da Autonomia</b> e nos segmentos da <b>Rua 5 de Outubro</b> e da <b>Rua 31 de Janeiro</b> a sul da Ponte do Bom Jesus.
+        <span class="exc">Exceto transportes públicos, autocarros, táxis, TVDE, moradores e veículos com destino ao Hotel PortoBay Santa Maria.</span></li>
+      <li data-from="2026-12-23T20:30" data-to="2026-12-24T05:00">Das <b>20h30 às 05h00</b>: circulação interrompida na <b>Avenida Zarco</b> (norte) e na <b>Avenida Arriaga</b>, entre a Avenida Zarco e a Rua de São Francisco.
+        <span class="exc">Alternativa: Rua da Carreira e Rua de São Francisco, retomando a Avenida Arriaga.</span></li>
+    </ul>
+  </article>
+</section>
+
+<!-- ============ TRANSPORTES ============ -->
+<section class="sec" id="transportes" aria-labelledby="h-tp">
+  <h2 id="h-tp"><span class="ic" aria-hidden="true">🚌</span>Transportes públicos</h2>
+
+  <article class="card">
+    <h3>Zona Oeste e Zona Norte</h3>
+    <ul class="items">
+      <li class="ok">Circulação permitida na <b>Avenida do Mar e das Comunidades Madeirenses</b> (entre a Praça da Autonomia e a Rotunda Dr. Sá Carneiro), <b>Praça da Autonomia</b>, <b>Rua 5 de Outubro</b> e <b>Rua 31 de Janeiro</b>.</li>
+    </ul>
+    <p class="note"><b>Términus autorizados:</b></p>
+    <div class="chips">
+      <span class="chip">Av. Calouste Gulbenkian (Edifício 2000)</span>
+      <span class="chip">Av. do Infante (antiga Escola Cristóvão Colombo)</span>
+      <span class="chip">Av. do Mar e das Comunidades Madeirenses</span>
+      <span class="chip">Praça da Autonomia</span>
+      <span class="chip">Rua 31 de Janeiro, a norte da Ponte Nau Sem Rumo</span>
+      <span class="chip">Rua 5 de Outubro</span>
+    </div>
+  </article>
+
+  <article class="card phase" style="--c:var(--f2)" data-from="2026-12-23T17:00" data-to="2026-12-24T07:00">
+    <h3>Zona Este</h3>
+    <div class="when"><span class="badge">—</span><span>De <time>23 dez, 17h00</time> a <time>24 dez, 07h00</time></span></div>
+    <ul class="items" style="--c:var(--green)">
+      <li class="ok">Podem circular na <b>Rua do Visconde de Anadia</b> e inverter a marcha na <b>Ponte do Carmo</b>.</li>
+      <li class="ok">Os veículos da <b>Horários do Funchal</b> podem prosseguir pela Rua do Visconde de Anadia e inverter a marcha na viragem do C. C. Anadia para a Rua Brigadeiro Oudinot.</li>
+      <li class="ok">Podem circular pela <b>Rua João de Deus</b>, onde podem existir <b>paragens provisórias</b>, seguindo pela Rua do Bom Jesus e Rua 5 de Outubro em direção à Praça da Autonomia.</li>
+    </ul>
+    <p class="note"><b>Términus autorizados:</b></p>
+    <div class="chips">
+      <span class="chip">Rua João de Deus</span>
+      <span class="chip">Rua da Ribeira de João Gomes, a norte da Rua João de Deus</span>
+      <span class="chip">Rua Dr. Pestana Júnior (Campo da Barca)</span>
+      <span class="chip">Rotunda da Av. Santiago Menor</span>
+    </div>
+  </article>
+
+  <article class="card">
+    <h3>Paragens desativadas</h3>
+    <ul class="items" style="--c:var(--red)">
+      <li data-from="2026-12-23T15:00" data-to="2026-12-24T07:00"><b>Paragem ID 19</b>, Rua Artur Sousa "Pinga" (sentido sul-norte) · <time>23 dez 15h00 – 24 dez 07h00</time>
+        <span class="exc">Passa a praça de táxis temporária.</span></li>
+      <li data-from="2026-12-23T17:00" data-to="2026-12-24T07:00"><b>Paragem ID 11</b>, Av. do Mar e das Comunidades Madeirenses, a este da Praça da Autonomia e a sul da E.E.M. · <time>23 dez 17h00 – 24 dez 07h00</time>
+        <span class="exc">Passa a praça de táxis temporária.</span></li>
+      <li data-from="2026-12-23T17:00" data-to="2026-12-24T07:00"><b>Paragem ID 183</b>, Praça da Autonomia, a oeste da E.E.M. · <time>23 dez 17h00 – 24 dez 07h00</time>
+        <span class="exc">Reservada à paragem de veículos de emergência.</span></li>
+    </ul>
+    <p class="note">Consulte antes de sair os horários e percursos alternativos em <a href="https://siga.madeira.gov.pt/" target="_blank" rel="noopener">siga.madeira.gov.pt</a>.</p>
+  </article>
+</section>
+
+<!-- ============ TÁXIS ============ -->
+<section class="sec" id="taxis" aria-labelledby="h-tx">
+  <h2 id="h-tx"><span class="ic" aria-hidden="true">🚕</span>Praças de táxis</h2>
+  <article class="card">
+    <h3>Praças desativadas</h3>
+    <ul class="items" style="--c:var(--red)">
+      <li data-from="2026-12-21T22:00" data-to="2026-12-24T16:00"><b>Rua Latino Coelho</b> · <time>21 dez 22h00 – 24 dez 16h00</time></li>
+      <li data-from="2026-12-23T15:00" data-to="2026-12-24T07:00"><b>Rua da Casa da Luz</b> · <time>23 dez 15h00 – 24 dez 07h00</time></li>
+    </ul>
+  </article>
+  <article class="card">
+    <h3>Praças alternativas (temporárias)</h3>
+    <ul class="items" style="--c:var(--green)">
+      <li class="ok" data-from="2026-12-23T15:00" data-to="2026-12-24T07:00"><b>Rua Artur Sousa "Pinga"</b>, sentido sul-norte, na doca da paragem ID 19, junto ao Parque Almirante Reis · <time>23 dez 15h00 – 24 dez 07h00</time></li>
+      <li class="ok" data-from="2026-12-23T17:00" data-to="2026-12-24T07:00"><b>Av. do Mar e das Comunidades Madeirenses</b>, na paragem ID 11, a este da Praça da Autonomia e a sul da E.E.M. · <time>23 dez 17h00 – 24 dez 07h00</time></li>
+    </ul>
+    <p class="note">Na Fase 3 (a partir das 20h30), táxis e TVDE podem circular na Avenida do Mar e das Comunidades Madeirenses, na Praça da Autonomia e nas ruas 5 de Outubro e 31 de Janeiro a sul da Ponte do Bom Jesus.</p>
+  </article>
+</section>
+
+<!-- ============ PARQUES ============ -->
+<section class="sec" id="parques" aria-labelledby="h-pq">
+  <h2 id="h-pq"><span class="ic" aria-hidden="true">🅿️</span>Estacionamento</h2>
+  <div class="filter" role="group" aria-label="Filtrar parques">
+    <button type="button" data-f="all" aria-pressed="true">Todos</button>
+    <button type="button" data-f="24h" aria-pressed="false">Abertos 24 h</button>
+    <button type="button" data-f="noite" aria-pressed="false">Só na noite (20h–07h)</button>
+  </div>
+  <div class="parks" id="parks"></div>
+
+  <article class="card" style="margin-top:10px">
+    <h3>Acessos aos parques</h3>
+    <ul class="items">
+      <li><b>Parque Espaço Insular</b>: a partir das 15h00, entrada e saída pela <b>Travessa da Infância</b>, em dois sentidos.</li>
+      <li><b>Parque do C. C. Oudinot e Parque Espaço Insular</b>: a partir das 17h00, acesso pela Rua do Visconde de Anadia, virando para a Rua Brigadeiro Oudinot junto ao C. C. Anadia e circulando em sentido contrário ao habitual até ao Parque do C. C. Oudinot ou à Rua da Infância e Travessa da Infância (Parque Espaço Insular), sob coordenação da PSP.</li>
+      <li><b>Parque Almirante Reis</b>: a partir das 20h30, acesso pela <b>Rua Bela de São Tiago</b>, até o parque atingir a lotação.</li>
+      <li><b>Rua da Infância</b>: das 17h00 de 23 dez às 07h00 de 24 dez, reservada a viaturas apreendidas e viaturas da PSP.</li>
+    </ul>
+    <p class="note">Os veículos estacionados em locais proibidos ficam sujeitos aos procedimentos legais, incluindo remoção por reboque.</p>
+  </article>
+</section>
+
+<!-- ============ ALTERNATIVAS ============ -->
+<section class="sec" id="alternativas" aria-labelledby="h-alt">
+  <h2 id="h-alt"><span class="ic" aria-hidden="true">↪️</span>Alternativas de circulação</h2>
+  <article class="card">
+    <ul class="items" style="--c:var(--green)">
+      <li class="ok">Circule pela <b>Via 25 de Abril</b>, <b>Rua João de Deus</b>, <b>Rua do Bom Jesus</b>, <b>Rua Marquês do Funchal</b>, <b>Praça do Município</b>, <b>Rua da Carreira</b>, <b>Rua de São Francisco</b> e <b>Avenida Arriaga</b>, em direção à Avenida do Infante ou à Rua Dr. Brito Câmara.</li>
+      <li class="ok">Quem desce a <b>Rua 5 de Outubro</b> é encaminhado, na Praça da Autonomia, para a faixa norte da Avenida do Mar e das Comunidades Madeirenses, em direção à Rotunda Dr. Sá Carneiro.</li>
+      <li class="ok">Quem vem da <b>Rua da Ribeira de João Gomes</b> é encaminhado para a Rua João de Deus ou para a Rua Brigadeiro Oudinot, invertendo a marcha na Ponte do Carmo.</li>
+      <li class="ok"><b>Moradores da Rua da Infância, Rua do Ornelas e Rua Jaime Moniz</b>: acesso pela Praça de Tenerife, em sentido contrário ao habitual, sob coordenação da PSP.</li>
+    </ul>
+  </article>
+</section>
+
+<!-- ============ TURÍSTICOS ============ -->
+<section class="sec" id="turisticos" aria-labelledby="h-tur">
+  <h2 id="h-tur"><span class="ic" aria-hidden="true">🚐</span>Transportes turísticos</h2>
+  <article class="card">
+    <ul class="items">
+      <li><b>Entrada e saída de passageiros</b>: Edifício 2000 e Ponte de Santa Emília.</li>
+      <li><b>Estacionamento</b>: parques junto às Piscinas da Penteada, parque a oeste da Universidade da Madeira e Rua Dom Ernesto Sena de Oliveira, a sul do Arquivo Municipal da CMF.</li>
+    </ul>
+  </article>
+</section>
+
+<!-- ============ INFORMAÇÕES ============ -->
+<section class="sec" id="info" aria-labelledby="h-inf">
+  <h2 id="h-inf"><span class="ic" aria-hidden="true">ℹ️</span>Outras informações</h2>
+  <article class="card">
+    <ul class="items">
+      <li>Os condicionamentos são coordenados pela <b>Polícia de Segurança Pública</b>, que repõe a circulação normal assim que estiverem asseguradas as condições de segurança rodoviária e de limpeza urbana. <b>As horas de reabertura indicadas são previsões.</b></li>
+      <li>Cumpra a sinalização instalada no local e as instruções da PSP. Obrigado pela compreensão.</li>
+    </ul>
+  </article>
+  <div class="links">
+    <a href="https://infomobilidade.funchal.pt/" target="_blank" rel="noopener"><b>Infomobilidade Funchal ↗</b><span>Informação de mobilidade do Município</span></a>
+    <a href="https://siga.madeira.gov.pt/" target="_blank" rel="noopener"><b>SIGA ↗</b><span>Horários e percursos de transportes públicos</span></a>
+  </div>
+</section>
+
+<footer>
+  <div class="nat">NATAL NO FUNCHAL · 2026</div>
+  <div>Fonte: Edital n.º 998/2026, de 14 de dezembro de 2026, da Câmara Municipal do Funchal · Horários e tarifas dos parques de estacionamento na Noite do Mercado 2026.</div>
+  <div style="margin-top:4px">© Município do Funchal. Todos os direitos reservados. | DIG 2026</div>
+</footer>
+</div>
+<button class="top" id="top" aria-label="Voltar ao topo">↑</button>
+
+<script>
+"use strict";
+// Horas em Lisboa/Madeira (UTC+00:00 em dezembro).
+const T = s => Date.parse(s.length === 16 ? s + ":00Z" : s);
+const params = new URLSearchParams(location.search);
+const now = () => params.get("agora") ? T(params.get("agora")) : Date.now();
+
+const FASES = [
+  { id:"f0a", nome:"Rua Latino Coelho",  de:"2026-12-21T22:00", ate:"2026-12-24T16:00", c:"var(--f0)", quando:"21 dez · 22h00" },
+  { id:"f0b", nome:"Rua da Boa Viagem",  de:"2026-12-22T15:00", ate:"2026-12-24T12:00", c:"var(--f0)", quando:"22 dez · 15h00" },
+  { id:"f1",  nome:"Fase 1",             de:"2026-12-23T15:00", ate:"2026-12-24T07:00", c:"var(--f1)", quando:"23 dez · 15h00" },
+  { id:"f2",  nome:"Fase 2",             de:"2026-12-23T17:00", ate:"2026-12-24T07:00", c:"var(--f2)", quando:"23 dez · 17h00" },
+  { id:"f3",  nome:"Fase 3",             de:"2026-12-23T20:30", ate:"2026-12-24T07:00", c:"var(--f3)", quando:"23 dez · 20h30" }
+];
+
+const PARQUES = [
+  { n:"Auto Silo de São João (2000)", cap:631, t:"0,80 € por hora", h:"24 h", loc:"Avenida Calouste Gulbenkian", f:"24h" },
+  { n:"Auto Silo do Campo da Barca", cap:146, t:"0,80 € por hora", h:"24 h", loc:"Largo Severiano Ferraz", f:"24h" },
+  { n:"Parque Severiano Ferraz", cap:374, t:"0,60 € por hora", h:"24 h", loc:"Rua da Ribeira de João Gomes", f:"24h" },
+  { n:"Parque Anadia", cap:280, t:"0,60 € por hora", h:"Das 20h00 de 23 dez às 07h00 de 24 dez", loc:"Rua do Ribeirinho de Baixo", f:"noite" },
+  { n:"Auto Silo Almirante Reis", cap:450, t:"0,60 € por hora", h:"Das 20h00 de 23 dez às 07h00 de 24 dez", loc:"Rua D. Carlos I", f:"noite", nota:"A partir das 20h30, acesso pela Rua Bela de São Tiago, até à lotação." },
+  { n:"Auto Silo S. Tiago", cap:150, t:"0,60 € por hora", h:"Das 20h00 de 23 dez às 07h00 de 24 dez", loc:"Rua Bela de São Tiago", f:"noite" },
+  { n:"Parque CR7", cap:150, t:"0,60 € por hora", h:"Das 20h00 de 23 dez às 07h00 de 24 dez", loc:"Avenida Sá Carneiro", f:"noite" },
+  { n:"Parque 5 de Outubro", cap:350, t:"1,40 € por hora (máximo 5,50 €)", h:"Das 07h00 de 23 dez às 03h00 de 24 dez; reabre às 07h00", loc:"Rua 5 de Outubro", f:"24h", aviso:"Fecha das 03h00 às 07h00" },
+  { n:"Parque Santa Luzia", cap:400, t:"5,50 € por dia", h:"24 h", loc:"Rua 5 de Outubro", f:"24h" },
+  { n:"Parque Plaza Madeira", cap:610, t:"1,50 €/h (07h–19h) · 0,70 €/h (19h–07h)", h:"24 h", loc:"Rua Dr. Brito Câmara / Rua da Ponte de São Lázaro", f:"24h" },
+  { n:"Parque «Amazónia»", cap:200, t:"12 horas: 4,90 € · 24 horas: 9,70 €", h:"24 h", loc:"Rua Nova da Alegria", f:"24h" },
+  { n:"Parque Oudinot", cap:150, t:"2,50 €", h:"24 h", loc:"Centro Comercial Oudinot", f:"24h", nota:"A partir das 17h00, acesso pela Rua do Visconde de Anadia e Rua Brigadeiro Oudinot (sentido contrário ao habitual), sob coordenação da PSP." },
+  { n:"Parque Casino", cap:109, t:"15 min grátis · 2,10 €/h (máximo 15 €/dia)", h:"24 h", loc:"Avenida do Infante", f:"24h" },
+  { n:"Parque Espaço Insular", cap:150, t:"1.ª hora 2,00 € · horas seguintes 1,20 €", h:"Das 07h30 às 21h00 (23 dez)", loc:"Rua do Ornelas", f:"dia", aviso:"Fecha às 21h00 de 23 dez", nota:"A partir das 15h00, entrada e saída pela Travessa da Infância (dois sentidos)." }
+];
+
+const fmt = new Intl.DateTimeFormat("pt-PT", { timeZone:"Atlantic/Madeira", weekday:"long", day:"numeric", month:"long", hour:"2-digit", minute:"2-digit" });
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
+
+function estado(de, ate, t){ return t < T(de) ? "antes" : t < T(ate) ? "on" : "past"; }
+
+function renderParques(filtro){
+  const box = document.getElementById("parks");
+  box.innerHTML = PARQUES.filter(p => filtro === "all" || p.f === filtro).map(p => `
+    <article class="park" data-park>
+      <span class="tag ${p.aviso ? "warn" : p.f === "24h" ? "open" : "night"}">${esc(p.aviso || (p.f === "24h" ? "Aberto 24 h" : "Só na noite do evento"))}</span>
+      <h3>${esc(p.n)}</h3>
+      <span class="loc">📍 ${esc(p.loc)}</span>
+      <dl><dt>Lugares</dt><dd>${p.cap}</dd><dt>Tarifa</dt><dd>${esc(p.t)}</dd><dt>Horário</dt><dd>${esc(p.h)}</dd></dl>
+      ${p.nota ? `<span class="note" style="margin:4px 0 0">${esc(p.nota)}</span>` : ""}
+    </article>`).join("");
+  pesquisar();
+}
+
+function atualizar(){
+  const t = now();
+  // linha temporal
+  document.getElementById("timeline").innerHTML = FASES.map(f => {
+    const e = estado(f.de, f.ate, t);
+    return `<div class="tl ${e === "on" ? "on" : e === "past" ? "past" : ""}" style="--c:${f.c}"><b>${esc(f.nome)}</b><span>${esc(f.quando)}</span><span>${e === "on" ? "● Em vigor" : e === "past" ? "Terminado" : "Ainda não"}</span></div>`;
+  }).join("");
+  // cartões e itens com datas
+  document.querySelectorAll("[data-from]").forEach(el => {
+    const e = estado(el.dataset.from, el.dataset.to, t);
+    const b = el.querySelector(":scope > .when .badge");
+    if (b){ b.className = "badge " + (e === "on" ? "on" : e === "past" ? "past" : ""); b.textContent = e === "on" ? "Em vigor" : e === "past" ? "Terminado" : "Previsto"; }
+  });
+  // resumo "neste momento"
+  const ativas = FASES.filter(f => estado(f.de, f.ate, t) === "on");
+  const prox = FASES.filter(f => estado(f.de, f.ate, t) === "antes").sort((a,b) => T(a.de) - T(b.de))[0];
+  const tit = document.getElementById("agoraT"), par = document.getElementById("agoraP"), lst = document.getElementById("agoraL");
+  document.getElementById("agoraK").textContent = "Neste momento · " + fmt.format(t);
+  if (t < T(FASES[0].de)){
+    tit.textContent = "Ainda não há condicionamentos em vigor";
+    par.textContent = "Os primeiros cortes começam na segunda-feira, 21 de dezembro, às 22h00 (Rua Latino Coelho). Na noite de 23 de dezembro, as restrições entram em vigor em três fases: 15h00, 17h00 e 20h30.";
+    lst.innerHTML = "";
+  } else if (ativas.length){
+    tit.textContent = ativas.some(f => f.id === "f3") ? "Noite do Mercado: todas as fases em vigor" : `${ativas.length === 1 ? "Está em vigor" : "Estão em vigor"}: ${ativas.map(f => f.nome).join(", ")}`;
+    par.textContent = prox ? `Próxima alteração: ${prox.nome}, a ${prox.quando}.` : "A circulação será reposta pela PSP a partir das 05h00–07h00 de 24 de dezembro, conforme as condições de segurança e limpeza.";
+    lst.innerHTML = ativas.map(f => `<li class="on">● ${esc(f.nome)}</li>`).join("");
+  } else {
+    tit.textContent = "Condicionamentos terminados";
+    par.textContent = "A circulação foi reposta. Obrigado pela compreensão e Boas Festas!";
+    lst.innerHTML = "";
+  }
+}
+
+// pesquisa por rua/local
+function norm(s){ return s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); }
+function pesquisar(){
+  const q = norm(document.getElementById("q").value.trim());
+  let n = 0;
+  document.querySelectorAll("mark").forEach(m => m.replaceWith(m.textContent));
+  document.querySelectorAll("ul.items li, .chip, [data-park]").forEach(el => {
+    const hit = !q || norm(el.textContent).includes(q);
+    el.classList.toggle("hide", !hit); if (q && hit) n++;
+  });
+  document.querySelectorAll("article.card").forEach(c => {
+    const vis = c.querySelectorAll("ul.items li:not(.hide), .chip:not(.hide)").length;
+    c.classList.toggle("hide", q && !vis);
+  });
+  document.querySelectorAll("section.sec").forEach(s => {
+    s.classList.toggle("hide", q && !s.querySelector("article:not(.hide)"));
+  });
+  if (q){
+    const words = document.getElementById("q").value.trim();
+    document.querySelectorAll("ul.items li:not(.hide) b, [data-park]:not(.hide) h3, [data-park]:not(.hide) .loc").forEach(el => {
+      if (el.children.length) return;
+      const i = norm(el.textContent).indexOf(q);
+      if (i >= 0){ const t = el.textContent; el.innerHTML = esc(t.slice(0,i)) + "<mark>" + esc(t.slice(i, i + words.length)) + "</mark>" + esc(t.slice(i + words.length)); }
+    });
+  }
+  document.getElementById("qn").textContent = q ? (n ? `${n} resultado${n > 1 ? "s" : ""}` : "Sem resultados") : "";
+}
+document.getElementById("q").addEventListener("input", pesquisar);
+
+document.querySelectorAll(".filter button").forEach(b => b.addEventListener("click", () => {
+  document.querySelectorAll(".filter button").forEach(x => x.setAttribute("aria-pressed", x === b));
+  renderParques(b.dataset.f);
+}));
+
+// navegação: realça a secção visível
+const links = [...document.querySelectorAll("nav.tabs a")];
+const obs = new IntersectionObserver(es => es.forEach(e => {
+  if (e.isIntersecting) links.forEach(a => a.classList.toggle("act", a.getAttribute("href") === "#" + e.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("section.sec").forEach(s => obs.observe(s));
+const btnTop = document.getElementById("top");
+addEventListener("scroll", () => btnTop.classList.toggle("show", scrollY > 600), { passive:true });
+btnTop.addEventListener("click", () => scrollTo({ top:0 }));
+
+renderParques("all");
+atualizar();
+setInterval(atualizar, 30000);
+</script>
+</body>
+</html>
