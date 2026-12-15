@@ -189,9 +189,11 @@ function musicState(state,title,text,time){
 // Letras dos Cantares → abre diretamente o livreto da Confraria (Noite_do_Mercado_2026_Cantares.html).
 const viveUrl=h=>h==='letras'?CFG.cantares.url:(CFG.vive.paginaExperience||(CFG.vive.base+(h?'#'+h:'')));
 if(CFG.vive.paginaExperience)CFG.vive.target='_top';
-const liveFrom=singing,liveTo=singingEnd;
+// Transmissão em direto (Na Minha Terra TV): 20h00 de 23 dez à 01h00 de 24 dez.
+const liveFrom=Date.parse('2026-12-23T20:00:00Z'),liveTo=Date.parse('2026-12-24T01:00:00Z');
+const LIVE_URL='https://www.naminhaterra.com/live.php?evento=5994';
 const VIVE=[
- {id:'direto',ic:'📺',t:'Em direto',s:{antes:'Acompanha os Cantares',live:'A decorrer agora',depois:'Revê os Cantares'}},
+ {id:'direto',ic:'📺',t:'Em direto',s:{antes:'Transmissão às 20h00',live:'Transmissão a decorrer',depois:'Revê a transmissão'}},
  {id:'jogos',ic:'🎲',t:'Desafia-te',s:'Quiz e bingo de Natal'},
  {id:'sabias',ic:'💡',t:'Sabias que...?',s:'Curiosidades madeirenses'},
  {id:'opiniao',ic:'💬',t:'A tua opinião conta',s:'Avalia em 30 segundos'},
@@ -208,7 +210,7 @@ function renderVive(now){
  for(const id of order){const v=VIVE.find(x=>x.id===id);const a=add(box,'a',id==='direto'&&ph==='live'?'hot':'');a.href=viveUrl(id);a.target=CFG.vive.target;
   add(a,'span','ic',v.ic).setAttribute('aria-hidden','true');const d=add(a,'span');add(d,'b',null,v.t);add(d,'small',null,typeof v.s==='string'?v.s:v.s[ph]);}
  const cta=$('phase-cta');
- if(ph==='live'){cta.hidden=false;cta.textContent='📺  Ver os Cantares em direto';cta.href=viveUrl('direto');}
+ if(ph==='live'){cta.hidden=false;cta.textContent='📺  Ver a transmissão em direto';cta.href=LIVE_URL;cta.target='_blank';cta.rel='noopener';}
  else if(ph==='depois'){cta.hidden=false;cta.textContent='💬  Avalia a tua noite';cta.href=viveUrl('opiniao');}
  else cta.hidden=true;
  cta.target=CFG.vive.target;

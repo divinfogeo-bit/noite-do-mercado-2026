@@ -47,7 +47,10 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+html{background:linear-gradient(135deg,#f7ead6,#efdcbc) fixed}
 body{font:15px/1.45 var(--sans);color:var(--dark);background:transparent;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+@media(min-width:1100px){body:not(.embed){padding:24px 0}}
+.embed,html:has(.embed){background:transparent}
 a{color:var(--brown);text-underline-offset:2px}
 button{font:inherit;color:inherit}
 [hidden]{display:none!important}
@@ -406,16 +409,18 @@ const CONFIG = {
   janelaUrl: "./Noite_do_Mercado_2026_Janela_Boas_Vindas_v2.html",
 
   direto: {
-    // Hora de Lisboa/Madeira (UTC+00:00 em dezembro). Confirmar com a Divisão de Mercados.
-    // Igual à janela de boas-vindas: Cantares às 23h00 (horário de 2025, a validar).
-    inicio: "2026-12-23T23:00:00Z",
-    fim:    "2026-12-24T00:00:00Z",
-    // URL de incorporação do operador (RTP Madeira, Na Minha Terra TV, YouTube...).
-    // Ex.: "https://www.youtube.com/embed/ID_DO_DIRETO"
-    videoEmbedUrl: "",
-    // Gravação, se disponibilizada pela entidade responsável.
-    gravacaoUrl: "",
-    operador: "a confirmar"
+    // Hora de Lisboa/Madeira (UTC+00:00 em dezembro).
+    // Transmissão Na Minha Terra TV a partir das 20h00 (página do evento); Cantares às 23h00.
+    inicio: "2026-12-23T20:00:00Z",
+    fim:    "2026-12-24T01:00:00Z",
+    // Página oficial da transmissão (abre sempre num separador novo).
+    paginaUrl: "https://www.naminhaterra.com/live.php?evento=5994",
+    // Tentativa de incorporar a transmissão na própria página do módulo.
+    // Se o operador não permitir a incorporação, fica só o botão para a página oficial.
+    videoEmbedUrl: "https://www.naminhaterra.com/live.php?evento=5994",
+    // Gravação: por defeito, a mesma página do operador.
+    gravacaoUrl: "https://www.naminhaterra.com/live.php?evento=5994",
+    operador: "Na Minha Terra TV"
   },
 
   // Feature layers (ArcGIS Enterprise / Online). Deixar vazio = modo demonstração.
@@ -694,7 +699,8 @@ const Direto = {
     const badge = $("#liveBadge"), txt = $("#liveTileTxt");
     badge.classList.toggle("on", st === "direto");
     badge.textContent = st === "direto" ? "● EM DIRETO" : st === "antes" ? "Em breve" : "Gravação";
-    txt.textContent = st === "direto" ? "Os Cantares estão a acontecer agora" : st === "antes" ? "Acompanha os Cantares" : "Revê os Cantares";
+    const hIni = new Date(CONFIG.direto.inicio).toLocaleTimeString("pt-PT",{hour:"2-digit",minute:"2-digit",timeZone:"Atlantic/Madeira"}).replace(":","h");
+    txt.textContent = st === "direto" ? "Transmissão a decorrer agora" : st === "antes" ? `Transmissão às ${hIni} · ${CONFIG.direto.operador}` : "Revê a transmissão";
     if (st !== this.ultimo){ this.ultimo = st; this.render(st); }
     if (st === "antes") this.contagem();
   },
@@ -710,20 +716,21 @@ const Direto = {
     if (st === "antes"){
       card.innerHTML = `<p class="tag" style="text-align:center">A transmissão começa em</p>
         <div class="countdown" id="cd" role="timer" aria-live="off"></div>
-        <p style="text-align:center;margin:0">Cantares com a <strong>${esc(CONFIG.cantares.grupo)}</strong> · ${esc(CONFIG.cantares.local)}<br><strong>${esc(ini)}</strong></p>
+        <p style="text-align:center;margin:0">Transmissão em direto pela <strong>${esc(c.operador)}</strong><br><strong>${esc(ini)}</strong><br><span class="small">Cantares com a ${esc(CONFIG.cantares.grupo)} · ${esc(CONFIG.cantares.local)}</span></p>
         <p class="muted" style="text-align:center">Para quem está longe da Madeira, ou não pode vir: a Noite do Mercado também é tua. Volta aqui à hora marcada.</p>
-        <div class="row" style="justify-content:center;margin-top:12px"><button class="btn ghost" data-go="letras">Ver o alinhamento e as letras</button></div>`;
+        <div class="row" style="justify-content:center;margin-top:12px"><a class="btn" href="${esc(c.paginaUrl)}" target="_blank" rel="noopener" style="text-decoration:none">📺 Página da transmissão ↗</a><button class="btn ghost" data-go="letras">Ver o alinhamento e as letras</button></div>`;
       this.contagem();
     } else if (st === "direto"){
       const v = c.videoEmbedUrl
         ? `<div class="video"><iframe src="${esc(c.videoEmbedUrl)}" title="Transmissão em direto dos Cantares da Noite do Mercado" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen loading="lazy"></iframe></div>`
-        : `<div class="video"><div class="ph">A transmissão vai aparecer aqui.<br><span class="small">(Operador: ${esc(c.operador)} · URL de incorporação por configurar)</span></div></div>`;
+        : `<div class="video"><div class="ph">A transmissão está a decorrer na ${esc(c.operador)}.</div></div>`;
+      const abrir = `<div class="row" style="margin:10px 0 6px"><a class="btn" href="${esc(c.paginaUrl)}" target="_blank" rel="noopener" style="text-decoration:none">📺 Abrir a transmissão em ecrã inteiro ↗</a></div><p class="small" style="margin:0 0 6px">Se o vídeo não aparecer acima, use este botão: abre a transmissão na ${esc(c.operador)}.</p>`;
       card.innerHTML = `<div class="row" style="justify-content:space-between"><span class="live-dot">EM DIRETO</span><span class="small">Mercado dos Lavradores · Funchal</span></div>
-        <div class="live-layout with-lyrics"><div>${v}<p class="small" style="margin:0">${esc(CONFIG.cantares.grupo)} · ${esc(CONFIG.cantares.local)}</p></div><div><h3 style="font-family:var(--serif);margin:14px 0 8px">Canta connosco</h3>${Letras.embutido()}</div></div>`;
+        <div class="live-layout with-lyrics"><div>${v}${abrir}<p class="small" style="margin:0">${esc(CONFIG.cantares.grupo)} · ${esc(CONFIG.cantares.local)}</p></div><div><h3 style="font-family:var(--serif);margin:14px 0 8px">Canta connosco</h3>${Letras.embutido()}</div></div>`;
       Registo.ev("direto", "aberto");
     } else {
       card.innerHTML = c.gravacaoUrl
-        ? `<p class="tag">Gravação</p><div class="video"><iframe src="${esc(c.gravacaoUrl)}" title="Gravação dos Cantares da Noite do Mercado" allowfullscreen loading="lazy"></iframe></div><p class="muted">Obrigado por teres vivido connosco a Noite do Mercado ${esc(CONFIG.edicao)}.</p>`
+        ? `<p class="tag">Terminou a transmissão</p><h3 style="font-family:var(--serif)">Obrigado por teres vivido connosco a Noite do Mercado ${esc(CONFIG.edicao)}!</h3><p class="muted">Revê a transmissão na ${esc(c.operador)}, se a gravação estiver disponível.</p><div class="row"><a class="btn" href="${esc(c.gravacaoUrl)}" target="_blank" rel="noopener" style="text-decoration:none">📺 Rever a transmissão ↗</a><button class="btn ghost" data-go="opiniao">Avalia a tua experiência</button><button class="btn ghost" data-go="memorias">Partilha o teu momento</button></div>`
         : `<p class="tag">Terminou a transmissão</p><h3 style="font-family:var(--serif)">Obrigado por teres vivido connosco a Noite do Mercado ${esc(CONFIG.edicao)}!</h3><p class="muted">Se a entidade responsável disponibilizar a gravação, ela ficará disponível aqui.</p><div class="row"><button class="btn" data-go="opiniao">Avalia a tua experiência</button><button class="btn ghost" data-go="memorias">Partilha o teu momento</button></div>`;
     }
   }
